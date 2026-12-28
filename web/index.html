@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome | Local Web</title>
+  <link rel="stylesheet" href="/console/font-awesome/css/font-awesome.min.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #0d1220;
+      color: #f2f5ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: #11182d;
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .hero::before {
+      background:
+        radial-gradient(ellipse at 78% 47%, #00c4d8 0%, #168ab7 19%, transparent 42%),
+        radial-gradient(ellipse at 55% 76%, #cf83bb 0%, #755caa 18%, transparent 39%),
+        radial-gradient(ellipse at 40% 25%, #6069ae 0%, #38356f 27%, transparent 51%),
+        radial-gradient(ellipse at 7% 18%, #34214f 0%, transparent 42%),
+        linear-gradient(145deg, #1c244b, #101725 75%);
+      filter: blur(22px);
+    }
+    .hero::after {
+      inset: 0;
+      background: linear-gradient(180deg, #10182c55, transparent 36%, #0c142744),
+        radial-gradient(ellipse at center, transparent 35%, #0c142744 100%);
+    }
+    .topbar {
+      width: min(100% - 64px, 1240px);
+      margin: 0 auto;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: .02em; }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #ffffff99;
+      border-radius: 9px;
+    }
+    .brand-mark .fa { font-size: 17px; }
+    .nav { display: flex; align-items: center; gap: 26px; font-size: 13px; font-weight: 600; }
+    .nav a { color: #e4eaff; }
+    .nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+    .nav .console-link { padding: 9px 15px; border: 1px solid #ffffff77; border-radius: 20px; }
+    .hero-content {
+      flex: 1;
+      width: min(100% - 48px, 760px);
+      margin: 0 auto;
+      padding: 45px 0 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .eyebrow { margin: 0 0 18px; font-size: 12px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color: #e2eaff; }
+    h1 { margin: 0; font-size: clamp(54px, 10vw, 132px); line-height: .98; font-weight: 300; letter-spacing: .075em; }
+    .intro { max-width: 510px; margin: 25px 0 30px; font-size: clamp(15px, 1.7vw, 19px); line-height: 1.65; color: #f1f3ff; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 11px 23px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .button-primary { background: #fff; color: #17213c; }
+    .button-secondary { border: 1px solid #ffffff88; background: #ffffff12; }
+    .button:hover { transform: translateY(-2px); }
+    .features { width: min(100% - 48px, 1120px); margin: 0 auto; padding: 76px 0 88px; }
+    .features h2 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 24px; font-weight: 600; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { padding: 24px; border: 1px solid #303a50; border-radius: 14px; background: #161e30; }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: #b9c5dc; line-height: 1.6; }
+    footer { border-top: 1px solid #303a50; padding: 22px 24px; color: #aebbd1; text-align: center; font-size: 13px; }
+    @media (max-width: 650px) {
+      .topbar { width: calc(100% - 32px); min-height: 66px; }
+      .nav { gap: 12px; }
+      .nav .overview-link { display: none; }
+      .brand { gap: 7px; font-size: 14px; }
+      .brand-mark { width: 29px; height: 29px; }
+      .hero-content { padding-bottom: 75px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero" id="overview">
+    <header class="topbar">
+      <a class="brand" href="#overview">
+        <span class="brand-mark"><i class="fa fa-database" aria-hidden="true"></i></span>
+        Local Web
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="overview-link" href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a class="console-link" href="/console">Console</a>
+      </nav>
+    </header>
+    <main class="hero-content">
+      <p class="eyebrow">Local Web Console</p>
+      <h1>WELCOME</h1>
+      <p class="intro">Your local workspace for creating and managing websites. Upload files, edit code, and publish pages from one simple Console.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/console">Open Console</a>
+        <a class="button button-secondary" href="#features">Learn more</a>
+      </div>
+    </main>
+  </section>
+  <section class="features" id="features" aria-labelledby="features-title">
+    <h2 id="features-title">Explore the workspace</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>File manager</h3>
+        <p>Create folders, upload files, and organize your website in the Console.</p>
+      </article>
+      <article class="card">
+        <h3>Code editor</h3>
+        <p>Open text files and make changes directly from your browser.</p>
+      </article>
+      <article class="card">
+        <h3>Activity log</h3>
+        <p>Review recent changes to your website files and folders.</p>
+      </article>
+    </div>
+  </section>
+  <footer>Local Web Console</footer>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Local Web</title>
+  <link rel="stylesheet" href="/console/font-awesome/css/font-awesome.min.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #0d1220;
+      color: #f2f5ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      isolation: isolate;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background: #11182d;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -12%;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 78% 47%, #00c4d8 0%, #168ab7 19%, transparent 42%),
+        radial-gradient(ellipse at 55% 76%, #cf83bb 0%, #755caa 18%, transparent 39%),
+        radial-gradient(ellipse at 40% 25%, #6069ae 0%, #38356f 27%, transparent 51%),
+        radial-gradient(ellipse at 7% 18%, #34214f 0%, transparent 42%),
+        linear-gradient(145deg, #1c244b, #101725 75%);
+      filter: blur(22px);
+      pointer-events: none;
+    }
+    .topbar {
+      width: min(100% - 64px, 1240px);
+      margin: 0 auto;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 750; }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #ffffff99;
+      border-radius: 9px;
+      font-size: 17px;
+    }
+    .back-link { font-size: 13px; font-weight: 600; color: #e4eaff; }
+    .back-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 24px 20px 80px;
+    }
+    .login-card {
+      width: min(100%, 420px);
+      padding: clamp(24px, 5vw, 38px);
+      border: 1px solid #ffffff35;
+      border-radius: 20px;
+      background: #111a30d9;
+      box-shadow: 0 18px 55px #0b102b55;
+      backdrop-filter: blur(18px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #b8c8ee;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: 36px; font-weight: 500; letter-spacing: .025em; }
+    .intro { margin: 10px 0 28px; color: #c8d3ea; line-height: 1.6; font-size: 14px; }
+    .field { display: grid; gap: 7px; margin-bottom: 18px; }
+    label { font-size: 13px; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      color: #f2f5ff;
+      background: #0d1429aa;
+      border: 1px solid #ffffff38;
+      border-radius: 9px;
+      font: inherit;
+    }
+    input::placeholder { color: #a9b4cb; }
+    input:focus-visible, a:focus-visible, button:focus-visible {
+      outline: 2px solid #b7eaff;
+      outline-offset: 3px;
+    }
+    .login-button {
+      width: 100%;
+      margin-top: 5px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: #fff;
+      color: #17213c;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .login-button:hover { background: #dceeff; }
+    .note { margin: 20px 0 0; color: #aebbd5; font-size: 12px; text-align: center; }
+    @media (max-width: 650px) {
+      .topbar { width: calc(100% - 32px); min-height: 66px; }
+      main { padding-bottom: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark"><i class="fa fa-database" aria-hidden="true"></i></span>
+      Local Web
+    </a>
+    <a class="back-link" href="./index.html">Back to welcome</a>
+  </header>
+  <main>
+    <section class="login-card" aria-labelledby="login-title">
+      <p class="eyebrow">Local Web Console</p>
+      <h1 id="login-title">Login</h1>
+      <p class="intro">Enter your details to continue to your workspace.</p>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" type="text" placeholder="Enter username" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Enter password" autocomplete="off">
+      </div>
+      <button class="login-button" type="button">Login</button>
+      <p class="note">Interface preview only</p>
+    </section>
+  </main>
+</body>
+</html>

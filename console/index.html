@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Web Console</title>
+<link rel="stylesheet" href="/console/font-awesome/css/font-awesome.min.css">
+<link rel="stylesheet" href="/console/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand"><span class="brand-mark"><i class="fa fa-database" aria-hidden="true"></i></span><strong>Local Web Console</strong></div>
+  <a id="openWebsite" class="open-site" href="/web/" target="_blank" rel="noopener">Open website <i class="fa fa-external-link-square" aria-hidden="true"></i></a>
+</header>
+<nav class="tabs" aria-label="Console">
+  <button id="filesTab" class="selected">File manager</button>
+  <button id="logsTab">Activity log</button>
+</nav>
+<div class="workspace" id="workspace">
+<aside class="sidebar" aria-label="Files">
+  <div class="sidebar-heading">
+    <button id="toggleSidebar" class="sidebar-toggle" title="Toggle files sidebar" aria-label="Toggle files sidebar"><i class="fa fa-columns" aria-hidden="true"></i></button>
+    <strong class="sidebar-label">Files</strong>
+  </div>
+  <div class="sidebar-content">
+    <div class="file-search"><i class="fa fa-search" aria-hidden="true"></i><input id="fileSearch" placeholder="Go to file" autocomplete="off" aria-label="Search files"><kbd>T</kbd></div>
+    <div id="fileTree" class="file-tree" aria-label="File tree"></div>
+  </div>
+</aside>
+<main class="workspace-main">
+<section id="filesPanel">
+  <div class="path-bar">
+    <div id="crumb" class="breadcrumbs" aria-label="Folder path"></div>
+    <button id="copyPath" class="icon-button" title="Copy URL" aria-label="Copy URL"><i class="fa fa-copy icon" aria-hidden="true"></i></button>
+    <details class="add-menu" id="addMenu">
+      <summary>Add file <i class="fa fa-angle-down" aria-hidden="true"></i></summary>
+      <div class="menu add-file-dropdown">
+        <button id="createFile"><i class="fa fa-plus icon" aria-hidden="true"></i><span>Create new file</span></button>
+        <button id="newFolder"><i class="fa fa-folder icon" aria-hidden="true"></i><span>Create folder</span></button>
+        <button id="uploadButton"><i class="fa fa-upload icon" aria-hidden="true"></i><span>Upload files</span></button>
+        <button id="folderUploadButton"><i class="fa fa-upload icon" aria-hidden="true"></i><span>Upload folder</span></button>
+      </div>
+    </details>
+    <input id="fileInput" type="file" multiple hidden>
+    <input id="folderInput" type="file" webkitdirectory multiple hidden>
+  </div>
+  <div id="activityBar" class="activity-bar">
+    <span class="avatar">W</span>
+    <div class="activity-text"><strong>Console</strong> <span id="latestActivity">No activity yet</span></div>
+    <button id="history" class="history-button"><i class="fa fa-history icon" aria-hidden="true"></i> History</button>
+  </div>
+  <div id="fileTable" class="file-table" role="table" aria-label="Files and folders">
+    <div class="table-head table-row" role="row"><span>Name</span><span>Last activity</span><span>Last modified</span></div>
+    <div id="items"></div>
+  </div>
+  <section id="editorPanel" class="editor-panel" hidden>
+    <div class="editor-toolbar">
+      <strong id="editorName"></strong>
+      <div class="editor-actions">
+        <button id="rawFile">Raw</button>
+        <button id="downloadFile">Download</button>
+        <button id="editFile">Edit</button>
+        <button id="cancelEdit" hidden>Cancel</button>
+        <button id="saveFile" class="save-button" hidden>Save</button>
+      </div>
+    </div>
+    <div class="editor-body">
+      <pre id="lineNumbers" aria-hidden="true"></pre>
+      <textarea id="fileContent" aria-label="File content" spellcheck="false" readonly wrap="off"></textarea>
+    </div>
+    <p id="editorHint" class="editor-hint"></p>
+  </section></section>
+<section id="logsPanel" hidden>
+  <div class="log-toolbar"><h1>Activity log</h1><input id="filter" placeholder="Search log"><button id="refresh">Refresh</button></div>
+  <div id="logs" class="file-table"></div>
+</section>
+<p id="message" role="status" aria-live="polite"></p>
+</main>
+</div>
+<script src="/console/config.js"></script>
+<script src="/console/app.js"></script>
+<script src="/console/editor.js"></script>
+<script src="/console/sidebar.js"></script>
+</body>
+</html>
