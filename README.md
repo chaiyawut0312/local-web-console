@@ -1,212 +1,583 @@
 # Local Web Console
 
-[English](#english) | [ภาษาไทย](#ภาษาไทย)
+**A local website hosting and file management console built with Node.js and Express.**
 
-### English
+Browse, upload, edit, organize, and publish website files directly from your browser through a clean and intuitive web interface.
 
-A local website hosting and file management console built with Node.js and Express. Browse, upload, edit, organize, and publish website files from a browser.
+[ภาษาไทย](#ภาษาไทย) | [English](#english)
 
-### Features
+---
 
-- File manager with a collapsible file tree and file search
-- Create, upload, rename, move, and delete files and folders
-- Upload folders while preserving nested paths
-- Edit UTF-8 text files in the browser
-- Open HTML files in the website from the file tree
-- Set files Active or Inactive. Inactive files return 404 on website URLs and remain manageable in the Console
-- View an activity log of file changes
-- Configure the website URL path and server port through .env
+# English
 
-### Requirements
+## Overview
+
+Local Web Console is a lightweight local web hosting and file management application. It provides a browser-based interface for managing website files without requiring direct access to the filesystem.
+
+The application consists of two main parts:
+
+- **Console:** A browser-based file manager for managing website files and folders.
+- **Website:** A static website hosting service that publishes files from the `web/` directory.
+
+The server runs locally on your machine and is built with Node.js and Express.
+
+## Features
+
+### File Management
+- Browse files and folders using a collapsible file tree.
+- Search files and folders by name.
+- Create new files and folders.
+- Upload multiple files.
+- Upload folders while preserving nested directory structures.
+- Rename files and folders.
+- Move files and folders.
+- Delete files and folders.
+- View file modification dates.
+
+### File Editor
+- Edit UTF-8 text files directly in the browser.
+- Syntax highlighting and code editing powered by CodeMirror.
+- Support for HTML, CSS, and JavaScript.
+- Save changes using the Save button or `Ctrl + S` / `Cmd + S`.
+- Detect file changes before saving to help prevent accidental overwrites.
+
+### Website Publishing
+- Serve static website files directly from the `web/` directory.
+- Open HTML files from the Console.
+- Control publication status using Active and Inactive states.
+- Inactive files return HTTP 404 when accessed through the website.
+- Inactive files remain accessible through the Console for editing and management.
+- New files are Active by default.
+
+### Activity Log
+- Record file and folder changes.
+- Track successful and failed modification operations.
+- View activity history through the Console.
+- Record timestamps and relevant file information.
+
+### Server Configuration
+- Configure the server port through `.env`.
+- Configure the website URL path through `.env`.
+- Use the default configuration without requiring a custom environment file.
+
+## Requirements
 
 - Node.js 18 or later
 - npm
 
-### Installation
+Check your installed versions:
 
-Clone or download the repository, open a terminal in the project directory, and run
+```bash
+node --version
+npm --version
+```
 
-```sh
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/chaiyawut0312/local-web-console.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd local-web-console
+```
+
+Install dependencies:
+
+```bash
 npm install
 ```
 
-Copy the example environment file to .env.
+## Configuration
 
-On Windows PowerShell
+Create a `.env` file in the project root directory if you want to customize the server settings.
 
-```powershell
-Copy-Item .env.example .env
-```
-
-On macOS or Linux
-
-```sh
-cp .env.example .env
-```
-
-Start the server.
-
-```sh
-npm start
-```
-
-Open the Console at http://localhost:3000/console
-
-Open the website at http://localhost:3000/web
-
-### Configuration
-
-Edit .env to change the port or website URL path.
+Example:
 
 ```env
 PORT=3000
 WEB_PATH=/web
 ```
 
-For example, setting WEB_PATH=/mysite makes the website available at http://localhost:3000/mysite. Restart the server after changing .env.
+| Variable | Default | Description |
+|---|---|---|
+| `PORT` | `3000` | HTTP server port |
+| `WEB_PATH` | `/web` | Website URL path |
 
-WEB_PATH accepts URL segments containing letters, numbers, hyphens, and underscores. It cannot start with /console or /api. Website files remain in the web/ directory.
+The `WEB_PATH` setting supports letters, numbers, hyphens, and underscores.
 
-### Using the Console
+It cannot start with `/console` or `/api`.
 
-#### File manager
+Example:
 
-Use the sidebar to browse folders or search with Go to file. Select Add file to create a file or folder, or upload files and folders. Use the menu beside a file to rename, move, delete, or change its status.
+```env
+PORT=3000
+WEB_PATH=/mysite
+```
 
-Select a text file to view it, then choose Edit to make changes. Save with the Save button or Ctrl+S / Cmd+S.
+The website will then be available at:
 
-#### Publishing files
+`http://localhost:3000/mysite`
 
-Files are Active by default. Set a file to Inactive to make its website URL return 404. The file remains available in the Console. Set it back to Active to publish it again.
+Restart the server after changing the configuration.
 
-#### Activity log
+## Start the Server
 
-The Activity log records file and folder changes, including failed attempts. Opening the Console, browsing, searching, reading files, and viewing the log do not create entries. Website visits are not logged.
+Run:
 
-### Project structure
+```bash
+npm start
+```
+
+The application will start on:
+
+| Service | URL |
+|---|---|
+| Console | http://localhost:3000/console |
+| Website | http://localhost:3000/web |
+
+If you change `PORT` or `WEB_PATH`, use the configured values instead.
+
+## Using the Console
+
+### File Manager
+
+Use the sidebar to browse the website directory.
+
+Available operations:
+
+- Add File
+- Add Folder
+- Upload Files
+- Upload Folder
+- Rename
+- Move
+- Delete
+- Change File Status
+
+Use the file search feature to locate files and folders quickly.
+
+### Editing Files
+
+1. Select a text file from the file tree.
+2. Choose **Edit**.
+3. Modify the content in the editor.
+4. Select **Save** or press `Ctrl + S` / `Cmd + S`.
+
+The editor supports UTF-8 text files up to 2 MB.
+
+Binary files and unsupported text encodings cannot be edited.
+
+### Publishing Files
+
+Files are Active by default.
+
+Change a file to Inactive when you want to temporarily remove it from the published website.
+
+- **Active:** The file can be accessed through its website URL.
+- **Inactive:** The website returns HTTP 404 for the file.
+
+The file is not deleted and remains available in the Console.
+
+### Activity Log
+
+The Activity Log records file and folder modification operations, including:
+
+- File creation
+- File editing
+- File uploads
+- Folder creation
+- Folder uploads
+- Rename operations
+- Move operations
+- Delete operations
+- File status changes
+
+Browsing, searching, reading files, opening the Console, and viewing logs do not create activity entries.
+
+Website visits are not logged.
+
+## Security Notice
+
+**The Console currently does not implement an authentication system.**
+
+- The Console does not require users to log in before accessing file management functions.
+- Anyone who can access the Console can manage files and folders.
+- The application is intended for trusted local environments only.
+- Do not expose the Console to public networks or the Internet.
+- Restrict access to the application to trusted users only.
+
+Authentication is not currently implemented.
+
+## Project Structure
 
 ```text
 local-web-console/
-├── console/                 # Console interface and browser scripts
-├── web/                     # Website files
-│   ├── index.html           # Welcome page
-│   └── login.html           # Standalone UI preview
-├── storage/                 # Runtime file states and activity logs
-├── server.js                # Express server and file operations
-├── .env.example             # Example configuration
-├── package.json             # Dependencies and start command
-└── package-lock.json        # Dependency lockfile
+│
+├── console/
+│   ├── index.html
+│   └── ...
+│
+├── web/
+│   ├── index.html
+│   ├── login.html
+│   └── ...
+│
+├── storage/
+│   ├── file-states.json
+│   └── logs/
+│       └── console-activity.jsonl
+│
+├── server.js
+├── package.json
+├── package-lock.json
+├── .env
+└── README.md
 ```
 
-### Notes
+| File / Directory | Description |
+|---|---|
+| `console/` | Console interface and browser scripts |
+| `web/` | Website files served by the server |
+| `storage/` | Runtime file states and activity logs |
+| `server.js` | Express server and file management operations |
+| `package.json` | Project dependencies and npm scripts |
+| `package-lock.json` | Locked dependency versions |
+| `.env` | Optional server configuration |
+| `README.md` | Project documentation |
 
-- Uploads are limited to 20 MB per file. Folder uploads preserve nested files but do not include empty folders.
-- Existing files are not overwritten by uploads.
-- The text editor supports UTF-8 files up to 2 MB.
-- The server listens on the local machine. The login page is a standalone visual preview and is not connected to the Console.
-- Runtime logs and file status data are stored in storage/. Keep them if you need to preserve your local history and labels.
+The `storage/` directory and its runtime files are created automatically when required.
+
+## Technical Details
+
+| Component | Technology |
+|---|---|
+| Runtime | Node.js |
+| Backend | Express.js |
+| File Upload | Multer |
+| Code Editor | CodeMirror |
+| Environment Configuration | dotenv |
+| Icons | Font Awesome |
+| Frontend | HTML, CSS, JavaScript |
+
+## Limitations
+
+- Maximum upload size: 20 MB per file.
+- Maximum number of uploaded files per upload request: 20.
+- Existing files are not overwritten during uploads.
+- Folder uploads preserve nested file paths but do not include empty folders.
+- Text editor supports UTF-8 files up to 2 MB.
+- The server listens on `127.0.0.1` and is intended for local-machine access.
+- The `login.html` page is a standalone UI preview and is not connected to the Console.
+- No authentication system is currently implemented for the Console.
+
+## Data and Backup
+
+Runtime information is stored in the `storage/` directory.
+
+Back up this directory if you want to preserve:
+
+- File Active / Inactive states.
+- Console activity history.
+
+Back up the `web/` directory separately to preserve your website content.
 
 ---
 
-## ภาษาไทย
+# ภาษาไทย
 
-Local Web Console คือระบบให้บริการเว็บไซต์และจัดการไฟล์บนเครื่อง พัฒนาด้วย Node.js และ Express สามารถอัปโหลด แก้ไข จัดระเบียบ และเผยแพร่ไฟล์เว็บไซต์ผ่านเบราว์เซอร์ได้
+## ภาพรวมโครงการ
 
-### ความสามารถ
+**Local Web Console** คือระบบให้บริการเว็บไซต์และจัดการไฟล์ภายในเครื่อง พัฒนาด้วย Node.js และ Express โดยสามารถจัดการไฟล์เว็บไซต์ผ่านเว็บเบราว์เซอร์ได้โดยไม่จำเป็นต้องเข้าไปจัดการไฟล์ผ่าน File Explorer โดยตรง
 
-- จัดการไฟล์ผ่านแถบโฟลเดอร์และค้นหาไฟล์
-- สร้าง อัปโหลด เปลี่ยนชื่อ ย้าย และลบไฟล์หรือโฟลเดอร์
+ระบบแบ่งออกเป็น 2 ส่วนหลัก:
+
+- **Console:** หน้าจัดการไฟล์และโฟลเดอร์ผ่านเว็บเบราว์เซอร์
+- **Website:** ระบบให้บริการเว็บไซต์แบบ Static โดยใช้ไฟล์จากโฟลเดอร์ `web/`
+
+Server ทำงานภายในเครื่องด้วย Node.js และ Express
+
+## ความสามารถของระบบ
+
+### 1. ระบบจัดการไฟล์ (File Management)
+
+- แสดงรายการไฟล์และโฟลเดอร์ผ่าน File Tree
+- เปิดและยุบโฟลเดอร์ได้
+- ค้นหาไฟล์และโฟลเดอร์
+- สร้างไฟล์ใหม่
+- สร้างโฟลเดอร์ใหม่
+- อัปโหลดไฟล์หลายไฟล์
 - อัปโหลดโฟลเดอร์พร้อมโครงสร้างโฟลเดอร์ย่อย
-- แก้ไขไฟล์ข้อความ UTF-8 ในเบราว์เซอร์
-- เปิดไฟล์ HTML ในหน้าเว็บไซต์จากแถบไฟล์
-- ตั้งสถานะ Active หรือ Inactive โดยไฟล์ Inactive จะตอบกลับ 404 บนเว็บไซต์ แต่ยังจัดการผ่าน Console ได้
-- ดูประวัติการเปลี่ยนแปลงใน Activity log
-- ตั้งค่าพอร์ตและ URL ของเว็บไซต์ผ่าน .env
+- เปลี่ยนชื่อไฟล์และโฟลเดอร์
+- ย้ายไฟล์และโฟลเดอร์
+- ลบไฟล์และโฟลเดอร์
+- แสดงวันที่แก้ไขไฟล์ล่าสุด
 
-### สิ่งที่ต้องมี
+### 2. ระบบแก้ไขไฟล์ (File Editor)
 
-- Node.js 18 ขึ้นไป
+- แก้ไขไฟล์ UTF-8 ผ่านเว็บเบราว์เซอร์
+- ใช้ CodeMirror เป็น Code Editor
+- รองรับ Syntax Highlighting สำหรับ HTML, CSS และ JavaScript
+- บันทึกไฟล์ผ่านปุ่ม Save
+- รองรับคีย์ลัด `Ctrl + S` / `Cmd + S`
+- ตรวจสอบการเปลี่ยนแปลงของไฟล์ก่อนบันทึก เพื่อป้องกันการเขียนทับข้อมูลที่มีการแก้ไขจากภายนอก
+
+### 3. ระบบเผยแพร่เว็บไซต์ (Website Publishing)
+
+- ให้บริการเว็บไซต์จากโฟลเดอร์ `web/`
+- เปิดไฟล์ HTML จาก File Tree ได้
+- กำหนดสถานะ Active และ Inactive ให้แต่ละไฟล์
+- ไฟล์ Inactive จะตอบกลับ HTTP 404 เมื่อเข้าผ่าน URL เว็บไซต์
+- ไฟล์ Inactive ยังคงอยู่ในระบบและสามารถจัดการผ่าน Console ได้
+- ไฟล์ใหม่มีสถานะ Active เป็นค่าเริ่มต้น
+
+### 4. ระบบบันทึกประวัติ (Activity Log)
+
+- บันทึกการเปลี่ยนแปลงไฟล์และโฟลเดอร์
+- บันทึกทั้งรายการที่สำเร็จและไม่สำเร็จ
+- แสดงวันและเวลาที่เกิดรายการ
+- แสดงข้อมูลไฟล์ที่เกี่ยวข้องกับการเปลี่ยนแปลง
+
+### 5. ระบบตั้งค่า Server
+
+- กำหนด Port ผ่านไฟล์ `.env`
+- กำหนด URL Path ของเว็บไซต์ผ่านไฟล์ `.env`
+- สามารถใช้ค่าเริ่มต้นได้โดยไม่จำเป็นต้องสร้างไฟล์ตั้งค่าเอง
+
+## สิ่งที่ต้องมี
+
+- Node.js เวอร์ชัน 18 ขึ้นไป
 - npm
 
-### การติดตั้ง
+ตรวจสอบเวอร์ชัน:
 
-ดาวน์โหลดหรือ Clone โครงการ แล้วเปิด Terminal ในโฟลเดอร์โครงการ
+```bash
+node --version
+npm --version
+```
 
-```sh
+## การติดตั้ง
+
+ดาวน์โหลดโครงการ:
+
+```bash
+git clone https://github.com/chaiyawut0312/local-web-console.git
+```
+
+เข้าไปยังโฟลเดอร์โครงการ:
+
+```bash
+cd local-web-console
+```
+
+ติดตั้ง Dependencies:
+
+```bash
 npm install
 ```
 
-คัดลอกไฟล์ตัวอย่างเป็น .env
+## การตั้งค่า
 
-บน Windows PowerShell
+สร้างไฟล์ `.env` ในโฟลเดอร์หลักของโครงการ หากต้องการกำหนดค่า Server เอง
 
-```powershell
-Copy-Item .env.example .env
-```
-
-บน macOS หรือ Linux
-
-```sh
-cp .env.example .env
-```
-
-เริ่มต้น Server
-
-```sh
-npm start
-```
-
-- Console อยู่ที่ http://localhost:3000/console
-- เว็บไซต์อยู่ที่ http://localhost:3000/web
-
-### การตั้งค่า
-
-แก้ไข .env เพื่อเปลี่ยนพอร์ตและ URL ของเว็บไซต์
+ตัวอย่าง:
 
 ```env
 PORT=3000
 WEB_PATH=/web
 ```
 
-ตัวอย่าง หากตั้ง WEB_PATH=/mysite เว็บไซต์จะอยู่ที่ http://localhost:3000/mysite ให้รีสตาร์ต Server หลังแก้ไข .env
+| ตัวแปร | ค่าเริ่มต้น | รายละเอียด |
+|---|---|---|
+| `PORT` | `3000` | พอร์ตของ HTTP Server |
+| `WEB_PATH` | `/web` | URL Path สำหรับเว็บไซต์ |
 
-WEB_PATH รองรับตัวอักษร ตัวเลข ขีดกลาง และขีดล่างในแต่ละส่วนของ URL โดยห้ามขึ้นต้นด้วย /console หรือ /api ไฟล์เว็บไซต์ยังอยู่ในโฟลเดอร์ web/
+รองรับตัวอักษร ตัวเลข ขีดกลาง และขีดล่างใน URL Path
 
-### การใช้งาน Console
+ไม่อนุญาตให้ขึ้นต้นด้วย `/console` หรือ `/api`
 
-#### จัดการไฟล์
+ตัวอย่าง:
 
-ใช้แถบด้านซ้ายเพื่อเปิดโฟลเดอร์หรือค้นหาผ่าน Go to file เลือก Add file เพื่อสร้างหรืออัปโหลดไฟล์และโฟลเดอร์ ใช้เมนูข้างไฟล์เพื่อเปลี่ยนชื่อ ย้าย ลบ หรือเปลี่ยนสถานะ
+```env
+PORT=3000
+WEB_PATH=/mysite
+```
 
-คลิกไฟล์ข้อความเพื่อดูเนื้อหา เลือก Edit เพื่อแก้ไข และกด Save หรือ Ctrl+S / Cmd+S เพื่อบันทึก
+เว็บไซต์จะสามารถเข้าใช้งานได้ที่:
 
-#### เผยแพร่ไฟล์
+`http://localhost:3000/mysite`
 
-ไฟล์ใหม่มีสถานะ Active เป็นค่าเริ่มต้น เมื่อเปลี่ยนเป็น Inactive การเปิด URL ของไฟล์บนเว็บไซต์จะได้ 404 แต่ยังเปิดและแก้ไขไฟล์ผ่าน Console ได้ เปลี่ยนกลับเป็น Active เพื่อเผยแพร่อีกครั้ง
+หลังจากเปลี่ยนการตั้งค่า ต้อง Restart Server
 
-#### Activity log
+## การเริ่มต้นใช้งาน
 
-บันทึกการเปลี่ยนแปลงไฟล์และโฟลเดอร์ รวมถึงรายการที่ทำไม่สำเร็จ การเปิด Console ดูไฟล์ ค้นหา และดู Log จะไม่สร้างรายการใหม่ และไม่มีการบันทึกการเข้าชมเว็บไซต์
+รันคำสั่ง:
 
-### โครงสร้างโครงการ
+```bash
+npm start
+```
+
+เมื่อ Server ทำงานแล้ว สามารถเข้าใช้งานได้ดังนี้:
+
+| ระบบ | URL |
+|---|---|
+| Console | http://localhost:3000/console |
+| Website | http://localhost:3000/web |
+
+หากมีการเปลี่ยน `PORT` หรือ `WEB_PATH` ให้ใช้ค่าที่กำหนดไว้แทน
+
+## วิธีใช้งาน Console
+
+### ระบบจัดการไฟล์
+
+ใช้แถบด้านซ้ายเพื่อเปิดดูไฟล์และโฟลเดอร์
+
+คำสั่งที่รองรับ:
+
+- Add File — สร้างไฟล์
+- Add Folder — สร้างโฟลเดอร์
+- Upload Files — อัปโหลดไฟล์
+- Upload Folder — อัปโหลดโฟลเดอร์
+- Rename — เปลี่ยนชื่อ
+- Move — ย้ายไฟล์หรือโฟลเดอร์
+- Delete — ลบไฟล์หรือโฟลเดอร์
+- Change File Status — เปลี่ยนสถานะไฟล์
+
+สามารถค้นหาไฟล์และโฟลเดอร์ผ่านระบบค้นหาได้
+
+### การแก้ไขไฟล์
+
+1. เลือกไฟล์ข้อความจาก File Tree
+2. เลือก Edit
+3. แก้ไขเนื้อหาใน Editor
+4. กด Save หรือ `Ctrl + S` / `Cmd + S`
+
+รองรับไฟล์ข้อความ UTF-8 ขนาดไม่เกิน 2 MB
+
+ไม่รองรับไฟล์ Binary และไฟล์ที่ใช้ Encoding ที่ไม่รองรับ
+
+### การเผยแพร่เว็บไซต์
+
+ไฟล์ใหม่จะมีสถานะ Active เป็นค่าเริ่มต้น
+
+สามารถเปลี่ยนสถานะไฟล์เพื่อควบคุมการเผยแพร่ได้
+
+- **Active:** สามารถเข้าถึงไฟล์ผ่าน URL เว็บไซต์ได้
+- **Inactive:** เว็บไซต์จะตอบกลับ HTTP 404 เมื่อมีการเรียกไฟล์ดังกล่าว
+
+การเปลี่ยนเป็น Inactive ไม่ได้ลบไฟล์ออกจากระบบ ยังคงสามารถเปิดและแก้ไขไฟล์ผ่าน Console ได้
+
+### Activity Log
+
+ระบบจะบันทึกประวัติการเปลี่ยนแปลง ได้แก่:
+
+- การสร้างไฟล์
+- การแก้ไขไฟล์
+- การอัปโหลดไฟล์
+- การสร้างโฟลเดอร์
+- การอัปโหลดโฟลเดอร์
+- การเปลี่ยนชื่อ
+- การย้ายไฟล์หรือโฟลเดอร์
+- การลบไฟล์หรือโฟลเดอร์
+- การเปลี่ยนสถานะไฟล์
+
+การเปิด Console การค้นหา การอ่านไฟล์ และการดู Activity Log จะไม่สร้างรายการใหม่
+
+ระบบไม่มีการบันทึกประวัติการเข้าชมเว็บไซต์
+
+## หมายเหตุด้านความปลอดภัย (Security Notice)
+
+**หน้า Console ยังไม่มีระบบ Authentication (การยืนยันตัวตน)**
+
+- หน้า Console ยังไม่กำหนดให้ผู้ใช้งานเข้าสู่ระบบก่อนเข้าถึงฟังก์ชันจัดการไฟล์
+- ผู้ที่สามารถเข้าถึงหน้า Console จะสามารถจัดการไฟล์และโฟลเดอร์ได้
+- ระบบออกแบบมาเพื่อใช้งานภายในเครื่องหรือสภาพแวดล้อมที่เชื่อถือได้เท่านั้น
+- ไม่ควรเปิดให้เข้าถึงผ่านเครือข่ายสาธารณะหรืออินเทอร์เน็ต
+- ควรจำกัดการเข้าถึงระบบเฉพาะผู้ใช้งานที่เชื่อถือได้
+
+ปัจจุบันยังไม่มีการพัฒนาระบบ Authentication สำหรับหน้า Console
+
+## โครงสร้างโครงการ
 
 ```text
 local-web-console/
-├── console/                 # หน้าตาและสคริปต์ของ Console
-├── web/                     # ไฟล์เว็บไซต์
-│   ├── index.html           # หน้า Welcome
-│   └── login.html           # ตัวอย่างหน้าตา Login
-├── storage/                 # สถานะไฟล์และ Activity Log
-├── server.js                # Express Server
-├── .env.example             # ตัวอย่างการตั้งค่า
-├── package.json             # แพ็กเกจและคำสั่งเริ่มต้น
-└── package-lock.json        # เวอร์ชันแพ็กเกจที่ล็อกไว้
+│
+├── console/
+│   ├── index.html
+│   └── ...
+│
+├── web/
+│   ├── index.html
+│   ├── login.html
+│   └── ...
+│
+├── storage/
+│   ├── file-states.json
+│   └── logs/
+│       └── console-activity.jsonl
+│
+├── server.js
+├── package.json
+├── package-lock.json
+├── .env
+└── README.md
 ```
 
-### หมายเหตุ
+| ไฟล์ / โฟลเดอร์ | รายละเอียด |
+|---|---|
+| `console/` | หน้า Console และ JavaScript |
+| `web/` | ไฟล์เว็บไซต์ที่นำไปเผยแพร่ |
+| `storage/` | สถานะไฟล์และ Activity Log |
+| `server.js` | Express Server และระบบจัดการไฟล์ |
+| `package.json` | Dependencies และคำสั่ง npm |
+| `package-lock.json` | เวอร์ชัน Dependencies |
+| `.env` | ไฟล์ตั้งค่า Server |
+| `README.md` | เอกสารโครงการ |
 
-- อัปโหลดได้ไม่เกิน 20 MB ต่อไฟล์ การอัปโหลดโฟลเดอร์ไม่รวมโฟลเดอร์ว่าง
-- การอัปโหลดจะไม่เขียนทับไฟล์ชื่อซ้ำ
-- ตัวแก้ไขรองรับไฟล์ข้อความ UTF-8 ไม่เกิน 2 MB
-- Server รับการเชื่อมต่อบนเครื่อง local หน้า Login เป็นเพียงตัวอย่าง UI และยังไม่เชื่อมกับ Console
-- หากต้องการเก็บประวัติและสถานะเดิม ให้สำรองโฟลเดอร์ storage/
+โฟลเดอร์ `storage/` และไฟล์ข้อมูลภายในจะถูกสร้างขึ้นโดยอัตโนมัติเมื่อจำเป็น
+
+## เทคโนโลยีที่ใช้
+
+| Component | Technology |
+|---|---|
+| Runtime | Node.js |
+| Backend | Express.js |
+| File Upload | Multer |
+| Code Editor | CodeMirror |
+| Environment Configuration | dotenv |
+| Icons | Font Awesome |
+| Frontend | HTML, CSS, JavaScript |
+
+## ข้อจำกัดของระบบ
+
+- อัปโหลดไฟล์ได้สูงสุด 20 MB ต่อไฟล์
+- อัปโหลดได้สูงสุด 20 ไฟล์ต่อหนึ่งคำขอ
+- การอัปโหลดจะไม่เขียนทับไฟล์ที่มีชื่อซ้ำ
+- การอัปโหลดโฟลเดอร์จะรักษาโครงสร้างโฟลเดอร์ย่อย แต่ไม่รวมโฟลเดอร์ว่าง
+- File Editor รองรับไฟล์ UTF-8 ขนาดไม่เกิน 2 MB
+- Server รับการเชื่อมต่อผ่าน `127.0.0.1` และออกแบบมาเพื่อใช้งานภายในเครื่อง
+- ไฟล์ `login.html` เป็นเพียงตัวอย่างหน้าตา UI และยังไม่ได้เชื่อมต่อกับ Console
+- หน้า Console ยังไม่มีระบบ Authentication
+
+## การสำรองข้อมูล (Data and Backup)
+
+ข้อมูลการทำงานของระบบจะถูกจัดเก็บไว้ในโฟลเดอร์ `storage/`
+
+ควรสำรองข้อมูลโฟลเดอร์นี้ หากต้องการเก็บรักษา:
+
+- สถานะ Active / Inactive ของไฟล์
+- ประวัติการใช้งาน Console
+
+ควรสำรองโฟลเดอร์ `web/` แยกต่างหาก เพื่อเก็บรักษาเนื้อหาเว็บไซต์ทั้งหมด
+
+---
+
+**Local Web Console**
+
+Built with Node.js and Express.
+
+GitHub: https://github.com/chaiyawut0312/local-web-console
